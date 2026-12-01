@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controller Transporter</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="login">
+<main class="stage">
+
+  <!-- SISI KIRI (biru) -->
+  <aside class="side side-left">
+    <div class="lock-wrap"><div class="lock-circle">🔒</div><span>Login</span></div>
+    <div class="dpad">
+      <button class="key k-up"    data-cmd="forward"  data-send="F" data-hold="1"><b>↑</b>FORWARD</button>
+      <button class="key k-left"  data-cmd="left"     data-send="L" data-hold="1"><b>←</b>LEFT</button>
+      <div class="key k-mid"><i></i></div>
+      <button class="key k-right" data-cmd="right"    data-send="R" data-hold="1"><b>→</b>RIGHT</button>
+      <button class="key k-down"  data-cmd="backward" data-send="B" data-hold="1"><b>↓</b>BACKWARD</button>
+    </div>
+  </aside>
+
+  <!-- TENGAH -->
+  <section class="center">
+    <header class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1d8cf8" stroke-width="2" stroke-linecap="round"><path d="M5 19h8M9 19v-5l5-5h3"/><circle cx="5.5" cy="12" r="1.5"/><path d="M17 9V6h3"/></svg></div>
+      <div><h1>CONTROLLER TRANSPORTER</h1><small id="subtitle">Consol game</small></div>
+    </header>
+
+    <!-- LOGIN -->
+    <div class="view" id="view-login">
+      <h2>Login</h2>
+      <p class="muted">walaupun ga punya akun gpp login aja</p>
+      <form id="login-form" autocomplete="off">
+        <label>User
+          <div class="field"><span>👤</span><input id="email" type="text" placeholder="???" required></div>
+        </label>
+        <label>Pw
+          <div class="field"><span>🔑</span><input id="pw" type="password" placeholder="??" required>
+            <button type="button" id="eye" aria-label="Lihat sandi">👁</button></div>
+        </label>
+        <div class="row"><label class="chk"><input type="checkbox" id="remember"> Ingat saya</label><a href="#" id="forgot">Lupa kata sandi?</a></div>
+        <button class="btn btn-light" id="btn-login" type="submit"><span>Masuk</span> →</button>
+        <p class="msg" id="login-msg"></p>
+      </form>
+    </div>
+
+    <!-- BELUM CONNECT -->
+    <div class="view" id="view-disconnected">
+      <span class="pill red">Belum Connect</span>
+      <h2>Connect dulu<br>baru bisa di control</h2>
+      <p class="muted">pastiin udah nyala robot nya.<br>biar bisa di conectin ke website nya</p>
+      <button class="btn btn-white" id="btn-connect">ᛒ <span>Hubungkan Bluetooth</span></button>
+      <p class="msg" id="bt-msg"></p>
+    </div>
+
+    <!-- UDAH CONNECT -->
+    <div class="view" id="view-connected">
+      <span class="pill green">Udah Connect</span>
+      <h2 id="connected-title">Sekarang Udah<br>Bisa di Control</h2>
+      <h2 class="big" id="cmd-word"></h2>
+      <p class="muted" id="connected-hint">Pake Tombol Yang di sisi kiri.<br>sisi kanan juga ada</p>
+      <button class="btn btn-green" id="btn-disconnect">ᛒ <span>Putuskan Bluetooth</span></button>
+    </div>
+  </section>
+
+  <!-- SISI KANAN (merah) -->
+  <aside class="side side-right">
+    <div class="lock-wrap"><div class="lock-circle">🔒</div><span>Login</span></div>
+    <div class="actions">
+      <button class="key a-grip"    data-cmd="grip"    data-send="G"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l6 6-6 6"/><path d="M20 6l-6 6 6 6"/></svg>Grip</button>
+      <button class="key a-stop"    data-cmd="stop"    data-send="S"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></svg>Stop</button>
+      <button class="key a-logout"  id="btn-logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9"/><path d="M6.3 7.2a8 8 0 1 0 11.4 0"/></svg>Log Out</button>
+      <button class="key a-release" data-cmd="release" data-send="E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l-6 6 6 6"/><path d="M14 6l6 6-6 6"/></svg>Release</button>
+    </div>
+  </aside>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
