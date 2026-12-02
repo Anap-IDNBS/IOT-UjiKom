@@ -4,31 +4,63 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Controller Transporter</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-screen="login">
+<div class="shapes" id="shapes" aria-hidden="true"></div>
+<div id="fx" class="fx"><div class="fx-box">
+  <div class="fx-title" id="fx-title"></div><div class="fx-sub" id="fx-sub"></div>
+  <div class="bar"><b id="fx-bar"></b></div>
+</div><div class="car">💨🚚</div></div>
+<div id="confetti"></div>
+<div id="guide" class="guide" role="dialog" aria-live="polite">
+  <svg class="robi" viewBox="0 0 80 100" aria-hidden="true">
+    <line x1="40" y1="7" x2="40" y2="19" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <circle class="ant" cx="40" cy="6" r="4.5" fill="#ffd23f"/>
+    <rect x="5" y="32" width="8" height="15" rx="3" fill="#f83a57"/><rect x="67" y="32" width="8" height="15" rx="3" fill="#f83a57"/>
+    <rect x="11" y="18" width="58" height="44" rx="15" fill="#148cf7"/>
+    <rect x="17" y="24" width="46" height="32" rx="11" fill="#0b1844"/>
+    <ellipse class="eye" cx="30" cy="38" rx="4.5" ry="6" fill="#37e38c"/><ellipse class="eye" cx="50" cy="38" rx="4.5" ry="6" fill="#37e38c"/>
+    <path class="mouth" d="M33 48 q7 5 14 0" fill="none" stroke="#37e38c" stroke-width="2.6" stroke-linecap="round"/>
+    <rect x="21" y="64" width="38" height="25" rx="10" fill="#f83a57"/><circle cx="40" cy="76" r="5" fill="#fff" opacity=".85"/>
+    <rect x="13" y="66" width="8" height="19" rx="4" fill="#148cf7"/>
+    <rect class="arm" x="59" y="66" width="8" height="19" rx="4" fill="#148cf7"/>
+    <circle cx="29" cy="93" r="6" fill="#0b1844" stroke="#fff" stroke-width="2"/><circle cx="51" cy="93" r="6" fill="#0b1844" stroke="#fff" stroke-width="2"/>
+  </svg>
+  <div class="bubble">
+    <div class="b-head"><b>ROBI</b><span id="g-count">1/6</span></div>
+    <p id="g-text"></p>
+    <div class="b-foot">
+      <button type="button" id="g-skip">Lewati</button><span class="dots" id="g-dots"></span>
+      <span class="nav"><button type="button" id="g-prev">‹ Kembali</button><button type="button" id="g-next" class="primary">Lanjut ›</button></span>
+    </div>
+  </div>
+</div>
 <main class="stage">
 
-  
+  <!-- SISI KIRI (biru) -->
   <aside class="side side-left">
     <div class="lock-wrap"><div class="lock-circle">🔒</div><span>Login</span></div>
     <div class="dpad">
-      <button class="key k-up"    data-cmd="forward"  data-send="F" data-hold="1"><b>↑</b>FORWARD</button>
-      <button class="key k-left"  data-cmd="left"     data-send="L" data-hold="1"><b>←</b>LEFT</button>
+      <button id="btnForward" class="key k-up"    data-cmd="forward"  data-send="UP" data-hold="1"><b>↑</b>FORWARD</button>
+      <button id="btnLeft" class="key k-left"  data-cmd="left"     data-send="LEFT" data-hold="1"><b>←</b>LEFT</button>
       <div class="key k-mid"><i></i></div>
-      <button class="key k-right" data-cmd="right"    data-send="R" data-hold="1"><b>→</b>RIGHT</button>
-      <button class="key k-down"  data-cmd="backward" data-send="B" data-hold="1"><b>↓</b>BACKWARD</button>
+      <button id="btnRight" class="key k-right" data-cmd="right"    data-send="RIGHT" data-hold="1"><b>→</b>RIGHT</button>
+      <button id="btnBackward" class="key k-down"  data-cmd="backward" data-send="DOWN" data-hold="1"><b>↓</b>BACKWARD</button>
     </div>
   </aside>
 
-  
+  <!-- TENGAH -->
   <section class="center">
+    <div class="sparkles" id="sparkles" aria-hidden="true"></div>
     <header class="brand">
-      <div class="logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1d8cf8" stroke-width="2" stroke-linecap="round"><path d="M5 19h8M9 19v-5l5-5h3"/><circle cx="5.5" cy="12" r="1.5"/><path d="M17 9V6h3"/></svg></div>
+      <div class="logo" id="logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1d8cf8" stroke-width="2" stroke-linecap="round"><path d="M5 19h8M9 19v-5l5-5h3"/><circle cx="5.5" cy="12" r="1.5"/><path d="M17 9V6h3"/></svg></div>
       <div><h1>CONTROLLER TRANSPORTER</h1><small id="subtitle">Consol game</small></div>
     </header>
+    <button id="help" type="button" aria-label="Buka panduan">?</button>
 
-    
+    <!-- LOGIN -->
     <div class="view" id="view-login">
       <h2>Login</h2>
       <p class="muted">walaupun ga punya akun gpp login aja</p>
@@ -46,7 +78,7 @@
       </form>
     </div>
 
-    
+    <!-- BELUM CONNECT -->
     <div class="view" id="view-disconnected">
       <span class="pill red">Belum Connect</span>
       <h2>Connect dulu<br>baru bisa di control</h2>
@@ -55,28 +87,52 @@
       <p class="msg" id="bt-msg"></p>
     </div>
 
-    
+    <!-- UDAH CONNECT -->
     <div class="view" id="view-connected">
       <span class="pill green">Udah Connect</span>
       <h2 id="connected-title">Sekarang Udah<br>Bisa di Control</h2>
       <h2 class="big" id="cmd-word"></h2>
       <p class="muted" id="connected-hint">Pake Tombol Yang di sisi kiri.<br>sisi kanan juga ada</p>
       <button class="btn btn-green" id="btn-disconnect">ᛒ <span>Putuskan Bluetooth</span></button>
+      <button class="link" id="btn-diag" type="button">⚠ Robot tidak merespons?</button>
+      <div class="chip">🛡 Fail-safe aktif: robot berhenti otomatis jika koneksi putus</div>
     </div>
+    <div class="road" aria-hidden="true"><span>🚚</span></div>
   </section>
 
-  
+  <!-- SISI KANAN (merah) -->
   <aside class="side side-right">
     <div class="lock-wrap"><div class="lock-circle">🔒</div><span>Login</span></div>
     <div class="actions">
-      <button class="key a-grip"    data-cmd="grip"    data-send="G"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l6 6-6 6"/><path d="M20 6l-6 6 6 6"/></svg>Grip</button>
-      <button class="key a-stop"    data-cmd="stop"    data-send="S"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></svg>Stop</button>
+      <button id="btnGrip" class="key a-grip"    data-cmd="grip"    data-send="GRIP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l6 6-6 6"/><path d="M20 6l-6 6 6 6"/></svg>Grip</button>
+      <button id="btnStop" class="key a-stop"    data-cmd="stop"    data-send="STOP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></svg>Stop</button>
       <button class="key a-logout"  id="btn-logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9"/><path d="M6.3 7.2a8 8 0 1 0 11.4 0"/></svg>Log Out</button>
-      <button class="key a-release" data-cmd="release" data-send="E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l-6 6 6 6"/><path d="M14 6l6 6-6 6"/></svg>Release</button>
+      <button id="btnRelease" class="key a-release" data-cmd="release" data-send="Release"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l-6 6 6 6"/><path d="M14 6l6 6-6 6"/></svg>Release</button>
     </div>
   </aside>
 </main>
 
+<div id="diag" class="diag" hidden>
+  <div class="diag-card">
+    <div class="diag-head"><b>Robot tidak merespons?</b><button id="diag-close" type="button" aria-label="Tutup">✕</button></div>
+    <ul class="checks" id="checks">
+      <li data-k="bt" class="wait"><div><span>Bluetooth tersambung</span><small>menunggu...</small></div></li>
+      <li data-k="uart" class="wait"><div><span>Layanan UART micro:bit ditemukan</span><small>menunggu...</small></div></li>
+      <li data-k="write" class="wait"><div><span>Perintah berhasil dikirim</span><small>menunggu...</small></div></li>
+    </ul>
+    <p class="note">Tips: micro:bit menampilkan ikon wajah senang saat terhubung ke website, dan wajah sedih saat terputus.</p>
+    <button class="btn btn-green sm" id="diag-run" type="button">Jalankan Tes</button>
+    <div class="causes">
+      <h4>Kemungkinan penyebab &amp; solusi</h4>
+      <ol>
+        <li><b>Program micro:bit belum sesuai.</b> Layanan Bluetooth UART belum dinyalakan atau teks perintahnya beda (harus UP, DOWN, LEFT, RIGHT, STOP, GRIP, Release, persis huruf besar-kecilnya). <i>Solusi:</i> flash ulang program, samakan teks perintahnya.</li>
+        <li><b>Daya atau motor bermasalah.</b> Baterai lemah, driver motor mati, kabel atau pin longgar. <i>Solusi:</i> ganti baterai, cek kabel dan pin motor.</li>
+        <li><b>Salah memilih perangkat.</b> Yang dipilih saat pairing bukan micro:bit, jadi tidak ada layanan UART. <i>Solusi:</i> putuskan, hubungkan ulang, pilih "BBC micro:bit".</li>
+        <li><b>Sinyal lemah atau terpakai perangkat lain.</b> Jarak jauh, ada gangguan, atau micro:bit masih tersambung ke HP/aplikasi lain. <i>Solusi:</i> dekatkan, putuskan sambungan lain, tekan reset micro:bit.</li>
+      </ol>
+    </div>
+  </div>
+</div>
 <script type="module" src="app.js"></script>
 </body>
 </html>
